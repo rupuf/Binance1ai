@@ -1,0 +1,191 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyExchange — Demo Dashboard</title>
+  <style>
+    :root{
+      --bg:#0b1221; --card:#0f1724; --muted:#9aa6bf; --accent:#00c2a8; --danger:#ff6b6b;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071021 0%, #071428 100%); color:#dbe7ff}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#0083ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042;}
+    h1{font-size:16px;margin:0}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}.container{display:grid;grid-template-columns:320px 1fr 360px;gap:20px;padding:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+
+/* left column */
+.profile{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,#fff1 0%,#fff0 100%);display:flex;align-items:center;justify-content:center}
+.small{font-size:12px;color:var(--muted)}
+
+.balance{margin-top:14px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+.balance h2{margin:0;font-size:18px}
+.amount{font-size:24px;margin-top:6px}
+
+/* center */
+.market-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chart{height:340px;border-radius:10px;background:linear-gradient(180deg,#021329 0%, #021827 100%);display:flex;align-items:center;justify-content:center}
+.placeholder{color:var(--muted)}
+
+/* right */
+.orders{display:flex;flex-direction:column;gap:10px}
+.order input, .order select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.order .row{display:flex;gap:8px}
+.order .row > *{flex:1}
+.disabled{opacity:0.6}
+
+footer{padding:18px 28px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:1000px){
+  .container{grid-template-columns:1fr;}
+  .chart{height:240px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ME</div>
+      <div>
+        <h1>MyExchange</h1>
+        <div class="small">Professional crypto dashboard</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="small">All balances are simulated</div>
+      <button class="btn">Support</button>
+    </div>
+  </header>  <main class="container">
+    <aside class="card">
+      <div class="profile">
+        <div class="avatar">U</div>
+        <div>
+          <div><strong>Demo User</strong></div>
+          <div class="small">demo@example.com</div>
+        </div>
+      </div><div class="balance">
+    <div class="small">USDT Balance</div>
+    <div class="amount" id="usdt-balance">304.00</div>
+    <div class="small" style="margin-top:8px;color:var(--muted)">This is a simulated balance for the demo UI.</div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="small">Markets</div>
+    <ul style="list-style:none;padding:0;margin:8px 0 0 0;display:flex;flex-direction:column;gap:8px">
+      <li class="card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">BTC/USDT <span class="small">$57,200</span></li>
+      <li class="card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">ETH/USDT <span class="small">$3,400</span></li>
+      <li class="card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">XRP/USDT <span class="small">$0.72</span></li>
+    </ul>
+  </div>
+</aside>
+
+<section class="card">
+  <div class="market-header">
+    <div>
+      <div class="small">Market</div>
+      <div style="font-size:18px">BTC / USDT</div>
+    </div>
+    <div class="small">24h flexy24% &bull; 24h Vol: 12,340 BTC</div>
+  </div>
+
+  <div class="chart" role="img" aria-label="price chart">
+    <!-- simple SVG sparkline as placeholder -->
+    <svg width="92%" height="85%" viewBox="0 0 800 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#00c2a8" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#00c2a8" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <polyline fill="url(#g1)" stroke="#00c2a8" stroke-width="2" points="0,220 50,200 100,180 150,160 200,170 250,150 300,130 350,140 400,120 450,110 500,100 550,90 600,95 650,80 700,85 750,75 800,70" />
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:12px">
+    <div style="flex:1">
+      <div class="small">Order Book (Top)</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="flex:1" class="card small">Ask 0.0012 BTC • 57,250</div>
+        <div style="flex:1" class="card small">Bid 0.0011 BTC • 57,180</div>
+      </div>
+    </div>
+    <div style="width:260px">
+      <div class="small">Recent Trades</div>
+      <ul style="list-style:none;padding:0;margin:8px 0 0 0;display:flex;flex-direction:column;gap:8px">
+        <li class="card small">Buy 0.005 BTC • 57,200</li>
+        <li class="card small">Sell 0.010 BTC • 57,150</li>
+        <li class="card small">Buy 0.002 BTC • 57,180</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<aside class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><strong>Place Order</strong></div>
+    <div class="small">Demo (disabled)</div>
+  </div>
+
+  <form class="order disabled" onsubmit="return false;" style="margin-top:12px;opacity:0.95">
+    <label class="small">Type</label>
+    <select disabled>
+      <option>Limit</option>
+      <option>Market</option>
+    </select>
+
+    <label class="small" style="margin-top:8px">Side</label>
+    <div class="row">
+      <button class="btn" disabled>Buy</button>
+      <button class="btn" disabled>Sell</button>
+    </div>
+
+    <label class="small" style="margin-top:8px">Price (USDT)</label>
+    <input disabled placeholder="Price" />
+
+    <label class="small" style="margin-top:8px">Amount (BTC)</label>
+    <input disabled placeholder="Amount" />
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" disabled style="flex:1">Preview</button>
+      <button class="btn" disabled style="flex:1">Confirm</button>
+    </div>
+
+    <div class="small" style="margin-top:10px;color:var(--muted)">Trading is disabled in this demo. Balances are simulated.</div>
+  </form>
+
+  <div style="margin-top:16px">
+    <div class="small">Account Activity</div>
+    <ul style="list-style:none;padding:0;margin:8px 0 0 0;display:flex;flex-direction:column;gap:8px">
+      <li class="card small">Deposit: +304 USDT (simulated)</li>
+      <li class="card small">Buy BTC: -0 USDT</li>
+    </ul>
+  </div>
+</aside>
+
+  </main>  <footer>
+    MyExchange — Cryptocurrency Dashboard. Balances shown are simulated and trading is disabled. This interface is a custom UI inspired by exchange layouts; it does not connect to any exchange or wallets.
+  </footer>  <script>
+    // small interactive touches for the demo
+    document.getElementById('usdt-balance').addEventListener('click', function(){
+      const el = this;
+      const current = parseFloat(el.textContent);
+      const next = (current + Math.floor(Math.random()*10)).toFixed(2);
+      el.textContent = next;
+      el.style.transition = 'transform 120ms';
+      el.style.transform = 'scale(1.03)';
+      setTimeout(()=>el.style.transform='scale(1)',150);
+    });
+
+    // prevent any claim of being the real service by stamping demo label in title occasionally
+    setInterval(()=>{ if(!document.title.includes('Demo')) document.title = 'MyExchange — Demo Dashboard'; },3000);
+  </script></body>
+</html>
